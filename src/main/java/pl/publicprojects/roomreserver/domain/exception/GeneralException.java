@@ -1,5 +1,8 @@
 package pl.publicprojects.roomreserver.domain.exception;
 
+import lombok.Getter;
+
+@Getter
 public abstract class GeneralException extends RuntimeException {
 
     private final int errorCode;
