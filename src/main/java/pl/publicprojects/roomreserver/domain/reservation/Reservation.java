@@ -35,12 +35,12 @@ public class Reservation {
     @NotNull
     private final LocalDateTime startTime;
 
+    @NotNull
+    private final LocalDateTime endTime;
+
     @Setter
     @NotNull
     private ReservationStatus reservationStatus;
-
-    @NotNull
-    private final LocalDateTime endTime;
 
     private Reservation(
             String roomName,

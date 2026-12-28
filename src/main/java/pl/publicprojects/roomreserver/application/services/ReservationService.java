@@ -36,7 +36,7 @@ public class ReservationService {
                 startTime,
                 endTime
         );
-        this.reservationRepository.save(reservation);
+        this.reservationRepository.saveReservation(reservation);
     }
     public Reservation getReservationById(UUID uuid) {
         if(!this.reservationRepository.existsById(uuid))
