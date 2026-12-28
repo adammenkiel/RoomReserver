@@ -4,6 +4,7 @@ import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import pl.publicprojects.roomreserver.application.services.ReservationService;
+import pl.publicprojects.roomreserver.domain.reservation.Reservation;
 import pl.publicprojects.roomreserver.infrastructure.rest.requests.CreateReservationRequest;
 
 import java.time.LocalDateTime;
@@ -23,14 +24,14 @@ public class ReservationController {
 
     @PostMapping("/create")
     public ResponseEntity<?> createReservation(@Valid @RequestBody CreateReservationRequest request) {
-        this.reservationService.createReservation(
+        Reservation r = this.reservationService.createReservation(
             request.getRoomName(),
             request.getReserverName(),
             request.getReserverSurname(),
             LocalDateTime.parse(request.getStartTime()),
             LocalDateTime.parse(request.getEndTime())
         );
-        return ResponseEntity.ok("Reservation created!");
+        return ResponseEntity.ok(r);
     }
 
     @GetMapping("/get/{uuid}")

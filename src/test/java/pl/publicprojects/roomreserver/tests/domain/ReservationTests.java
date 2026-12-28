@@ -7,7 +7,7 @@ import pl.publicprojects.roomreserver.domain.reservation.Reservation;
 
 import java.time.LocalDateTime;
 
-public class ReservationTest {
+public class ReservationTests {
 
     @Test
     public void createReservation() {

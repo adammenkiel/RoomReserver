@@ -24,7 +24,7 @@ public class ReservationService {
         this.reservationRepository = reservationRepository;
     }
 
-    public void createReservation(
+    public Reservation createReservation(
             String roomName,
             String reserverName,
             String reserverSurname,
@@ -44,6 +44,7 @@ public class ReservationService {
         if(this.reservationRepository.saveReservation(reservation) == 0) {
             throw new ReservationConflictException("A conflict occurred!");
         }
+        return reservation;
     }
     public Reservation getReservationById(UUID uuid) {
         return this.reservationRepository.findById(uuid)

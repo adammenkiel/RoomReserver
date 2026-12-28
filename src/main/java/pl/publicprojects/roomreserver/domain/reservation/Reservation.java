@@ -51,6 +51,7 @@ public class Reservation {
             LocalDateTime startTime,
             LocalDateTime endTime
     ) {
+        this.uuid = uuid;
         this.roomName = roomName;
         this.reserverName = reserverName;
         this.reserverSurname = reserverSurname;

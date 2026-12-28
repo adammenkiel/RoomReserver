@@ -30,10 +30,10 @@ public interface ReservationRepository extends JpaRepository<Reservation, UUID> 
      */
     @Modifying
     @Transactional
-    @Query(value = "INSERT INTO reservations(uuid, room_name, reserver_name, reserver_surname, start_time, end_time, reservation_status)" +
-            "SELECT :#{#reservation.uuid}, :#{#reservation.roomName}, :#{#reservation.reserverName}, :#{#reservation.reserverSurname}, :#{#reservation.startTime}, :#{#reservation.endTime}, :#{#reservation.reservationStatus}" +
-            "WHERE NOT EXISTS (" +
-            "SELECT 1 FROM reservations WHERE :#{#reservation.startTime} < end_time AND :#{#reservation.endTime} > start_time" +
+    @Query(value = "INSERT INTO reservations(uuid, room_name, reserver_name, reserver_surname, start_time, end_time, reservation_status) " +
+            "SELECT :#{#reservation.uuid}, :#{#reservation.roomName}, :#{#reservation.reserverName}, :#{#reservation.reserverSurname}, :#{#reservation.startTime}, :#{#reservation.endTime}, :#{#reservation.reservationStatus.name()} " +
+            "WHERE NOT EXISTS ( " +
+            "SELECT 1 FROM reservations WHERE :#{#reservation.startTime} < end_time AND :#{#reservation.endTime} > start_time " +
             "AND room_name = :#{#reservation.roomName} AND reservation_status = 'ACTIVE')", nativeQuery = true)
     int saveReservation(@Param("reservation") Reservation reservation);
 }
