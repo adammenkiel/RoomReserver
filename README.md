@@ -57,3 +57,5 @@ Response:
 ```
 ## Issues to correct
 First thing that I could correct in my project are tests, I should do more end-to-end tests (About edge cases like creating reservation in the past). I assumed that name and surname isn't unique key, because of it I allowed to register more than one room to people with the same name and surname. Another issue of my project is not perfect division of layers. For example I decided to checking if reservation don't collide with others at ReservationRepository rather than services, because if I split it into ReservationService#validation(Reservation) and save valided reservation later, it's could increase a risk of race condition although my way isn't excluded race condition too. 
+## AI Usage
+I decided to use AI mainly to search information and detect or solve potentials problems. While writing this project I didn't use AI agents because of my purpose is to show my understanding.
