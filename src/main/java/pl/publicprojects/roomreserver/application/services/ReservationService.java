@@ -1,9 +1,9 @@
 package pl.publicprojects.roomreserver.application.services;
 
-import org.springframework.stereotype.Repository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import pl.publicprojects.roomreserver.domain.exception.exceptions.ReservationConflictException;
+import pl.publicprojects.roomreserver.domain.exception.exceptions.ReservationNotExistsExpression;
 import pl.publicprojects.roomreserver.domain.reservation.Reservation;
 import pl.publicprojects.roomreserver.domain.reservation.ReservationStatus;
 import pl.publicprojects.roomreserver.infrastructure.repositories.ReservationRepository;
@@ -43,7 +43,7 @@ public class ReservationService {
     }
     public Reservation getReservationById(UUID uuid) {
         if(!this.reservationRepository.existsById(uuid))
-            throw new RuntimeException("Reservation with uuid=" + uuid + " does not exist!");
+            throw new ReservationNotExistsExpression("Reservation with uuid=" + uuid + " does not exist!");
         return this.reservationRepository.getReferenceById(uuid);
     }
 
@@ -51,9 +51,10 @@ public class ReservationService {
         this.cancelReservation(reservation.getUuid());
     }
 
+
     @Transactional
     public void cancelReservation(UUID uuid) {
-        Reservation reservation = this.getReservationById(uuid);
+        Reservation reservation = this.getReservationById(uuid); // We don't need to prevent against race condition here
         reservation.setReservationStatus(ReservationStatus.CANCELLED);
         this.reservationRepository.save(reservation);
     }
