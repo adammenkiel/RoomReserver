@@ -47,7 +47,7 @@ public class ReservationController {
     @GetMapping("/list/{roomName}")
     public ResponseEntity<?> getReservationList(@PathVariable String roomName) {
         return ResponseEntity.ok(
-                this.reservationService.getReservations(roomName)
+                this.reservationService.getReservationsList(roomName)
         );
     }
 }

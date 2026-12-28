@@ -2,7 +2,9 @@ package pl.publicprojects.roomreserver.application.services;
 
 import org.springframework.stereotype.Repository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import pl.publicprojects.roomreserver.domain.reservation.Reservation;
+import pl.publicprojects.roomreserver.domain.reservation.ReservationStatus;
 import pl.publicprojects.roomreserver.infrastructure.repositories.ReservationRepository;
 
 import java.time.LocalDateTime;
@@ -46,9 +48,19 @@ public class ReservationService {
         this.cancelReservation(reservation.getUuid());
     }
 
-    public void cancelReservation(UUID uuid) {}
-
-    public List<Reservation> getReservations(String className) {
-        return null;
+    @Transactional
+    public void cancelReservation(UUID uuid) {
+        Reservation reservation = this.getReservationById(uuid);
+        reservation.setReservationStatus(ReservationStatus.CANCELLED);
+        this.reservationRepository.save(reservation);
     }
+
+    public List<Reservation> getReservationsList(String className, LocalDateTime time) {
+        return this.reservationRepository.getReservationsListByRoomName(className, time);
+    }
+
+    public List<Reservation> getReservationsList(String className) {
+        return this.reservationRepository.getReservationsListByRoomName(className, LocalDateTime.now());
+    }
+
 }
