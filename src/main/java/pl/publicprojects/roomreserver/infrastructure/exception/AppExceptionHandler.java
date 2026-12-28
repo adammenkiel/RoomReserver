@@ -14,11 +14,6 @@ public class AppExceptionHandler {
         return ResponseEntity.status(appException.getErrorCode())
                 .body(appException.getMessage());
     }
-    @ExceptionHandler(Exception.class)
-    public ResponseEntity<?> handleAppError(Exception appException) {
-        return ResponseEntity.status(500)
-                .body("System unknown error");
-    }
     @ExceptionHandler(HttpRequestMethodNotSupportedException.class)
     public ResponseEntity<?> invalidMethodHandler(HttpRequestMethodNotSupportedException e) {
         return ResponseEntity.status(HttpStatus.METHOD_NOT_ALLOWED).body(e.getMessage());

@@ -45,8 +45,8 @@ public class ReservationController {
         this.reservationService.cancelReservation(uuid);
         return ResponseEntity.ok("Reservation cancelled");
     }
-    @GetMapping("/list/{roomName}")
-    public ResponseEntity<?> getReservationList(@PathVariable String roomName) {
+    @GetMapping("/list")
+    public ResponseEntity<?> getReservationList(@RequestParam(required = false) String roomName) {
         return ResponseEntity.ok(
                 this.reservationService.getReservationsList(roomName)
         );

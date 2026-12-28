@@ -68,6 +68,7 @@ public class ReservationService {
     }
 
     public List<Reservation> getReservationsList(String className) {
+        if(className == null) return this.reservationRepository.findAll();
         return this.reservationRepository.getReservationsListByRoomName(className, LocalDateTime.now());
     }
 
