@@ -1,4 +1,6 @@
 # RoomReserver
+## Project description
+The project is divided into application, domain and infrastructure layers. By assumption, services layer should orchestrates domain and infrastructure layers. Domain should by responsible for business logic and infrastructure layer is responsible for communication with external sources like database or another kind of servers, in practice, because of time limit I needed make some compromises. You can read about it at "Issues to correct", there I described every disadvantages of this implementation.
 ## Running the project
 To run this project please clone it by command:
 ``git clone https://github.com/adammenkiel/RoomReserver.git``
@@ -53,3 +55,5 @@ Response:
     "reservationStatus": "ACTIVE"
 }
 ```
+## Issues to correct
+First thing that I could correct in my project are tests, I should do more end-to-end tests (About edge cases like creating reservation in the past). I assumed that name and surname isn't unique key, because of it I allowed to register more than one room to people with the same name and surname. Another issue of my project is not perfect division of layers. For example I decided to checking if reservation don't collide with others at ReservationRepository rather than services, because if I split it into ReservationService#validation(Reservation) and save valided reservation later, it's could increase a risk of race condition although my way isn't excluded race condition too. 
