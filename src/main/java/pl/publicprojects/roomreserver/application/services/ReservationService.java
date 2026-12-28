@@ -3,6 +3,7 @@ package pl.publicprojects.roomreserver.application.services;
 import org.springframework.stereotype.Repository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import pl.publicprojects.roomreserver.domain.exception.exceptions.ReservationConflictException;
 import pl.publicprojects.roomreserver.domain.reservation.Reservation;
 import pl.publicprojects.roomreserver.domain.reservation.ReservationStatus;
 import pl.publicprojects.roomreserver.infrastructure.repositories.ReservationRepository;
@@ -36,7 +37,9 @@ public class ReservationService {
                 startTime,
                 endTime
         );
-        this.reservationRepository.saveReservation(reservation);
+        if(this.reservationRepository.saveReservation(reservation) == 0) {
+            throw new ReservationConflictException("A conflict occurred!");
+        }
     }
     public Reservation getReservationById(UUID uuid) {
         if(!this.reservationRepository.existsById(uuid))

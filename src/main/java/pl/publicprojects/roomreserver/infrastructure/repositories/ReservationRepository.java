@@ -14,19 +14,23 @@ import java.util.UUID;
 
 @Repository
 public interface ReservationRepository extends JpaRepository<Reservation, UUID> {
-    @Query("SELECT reservation from Reservation reservation " +
+    @Query("SELECT reservation FROM Reservation reservation " +
             "WHERE reservation.roomName = :roomName AND reservation.endTime > :time")
     List<Reservation> getReservationsListByRoomName(
             @Param("roomName") String roomName,
             @Param("time") LocalDateTime time
     );
 
+    /**
+        That's temporary solution to partially prevent a race condition.
+     */
     @Modifying
     @Transactional
-    @Query(value = "INSERT INTO reservations(room_name, reserver_name, reserver_surname, start_time, end_time, reservation_status)" +
-            "SELECT :#{#reservation.roomName}, :#{#reservation.reserverName}, :#{#reservation.reserverSurname}, :#{#reservation.startTime}, :#{#reservation.endTime}, :#{#reservation.reservationStatus}" +
+    @Query(value = "INSERT INTO reservations(uuid, room_name, reserver_name, reserver_surname, start_time, end_time, reservation_status)" +
+            "SELECT :#{#reservation.uuid}, :#{#reservation.roomName}, :#{#reservation.reserverName}, :#{#reservation.reserverSurname}, :#{#reservation.startTime}, :#{#reservation.endTime}, :#{#reservation.reservationStatus}" +
             "WHERE NOT EXISTS (" +
             "SELECT 1 FROM reservations WHERE :#{#reservation.startTime} < end_time AND :#{#reservation.endTime} > start_time" +
             "AND room_name = :#{#reservation.roomName} AND reservation_status = 'ACTIVE')", nativeQuery = true)
-    void saveReservation(@Param("reservation") Reservation reservation);
+
+    int saveReservation(@Param("reservation") Reservation reservation);
 }

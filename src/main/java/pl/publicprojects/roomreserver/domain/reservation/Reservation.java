@@ -18,31 +18,31 @@ import java.util.UUID;
 )
 @Entity
 @Getter
-
 public class Reservation {
     @Id
     private UUID uuid;
 
     @NotBlank
-    private final String roomName;
+    private String roomName;
 
     @NotBlank
-    private final String reserverName;
+    private String reserverName;
 
     @NotBlank
-    private final String reserverSurname;
+    private String reserverSurname;
 
     @NotNull
-    private final LocalDateTime startTime;
+    private LocalDateTime startTime;
 
     @NotNull
-    private final LocalDateTime endTime;
+    private LocalDateTime endTime;
 
     @Setter
     @NotNull
     private ReservationStatus reservationStatus;
 
     private Reservation(
+            UUID uuid,
             String roomName,
             String reserverName,
             String reserverSurname,
@@ -68,6 +68,7 @@ public class Reservation {
             throw new IncorrectReservationException("Reservation end time can't be before start time");
         }
         return new Reservation(
+                UUID.randomUUID(),
                 roomName,
                 reserverName,
                 reserverSurname,
