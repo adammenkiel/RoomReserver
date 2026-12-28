@@ -2,6 +2,7 @@ package pl.publicprojects.roomreserver.application.services;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import pl.publicprojects.roomreserver.domain.exception.exceptions.IncorrectReservationException;
 import pl.publicprojects.roomreserver.domain.exception.exceptions.ReservationConflictException;
 import pl.publicprojects.roomreserver.domain.exception.exceptions.ReservationNotExistsExpression;
 import pl.publicprojects.roomreserver.domain.reservation.Reservation;
@@ -30,6 +31,9 @@ public class ReservationService {
             LocalDateTime startTime,
             LocalDateTime endTime
     ) {
+        if(LocalDateTime.now().isAfter(startTime))
+            throw new IncorrectReservationException("You can't reserve a room for the past");
+
         Reservation reservation = Reservation.createReservation(
                 roomName,
                 reserverName,
@@ -42,9 +46,8 @@ public class ReservationService {
         }
     }
     public Reservation getReservationById(UUID uuid) {
-        if(!this.reservationRepository.existsById(uuid))
-            throw new ReservationNotExistsExpression("Reservation with uuid=" + uuid + " does not exist!");
-        return this.reservationRepository.getReferenceById(uuid);
+        return this.reservationRepository.findById(uuid)
+                .orElseThrow(() -> new ReservationNotExistsExpression("Reservation with uuid=" + uuid + " does not exist!"));
     }
 
     public void cancelReservation(Reservation reservation) {

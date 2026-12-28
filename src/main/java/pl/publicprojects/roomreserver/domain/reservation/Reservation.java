@@ -1,12 +1,11 @@
 package pl.publicprojects.roomreserver.domain.reservation;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
-import jakarta.persistence.UniqueConstraint;
+import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import pl.publicprojects.roomreserver.domain.exception.exceptions.IncorrectReservationException;
 
@@ -17,6 +16,8 @@ import java.util.UUID;
         name = "reservations"
 )
 @Entity
+@NoArgsConstructor
+@AllArgsConstructor
 @Getter
 public class Reservation {
     @Id
@@ -39,6 +40,7 @@ public class Reservation {
 
     @Setter
     @NotNull
+    @Enumerated(EnumType.STRING)
     private ReservationStatus reservationStatus;
 
     private Reservation(
